@@ -3,7 +3,8 @@ import { Section, SectionHeading } from "../ui/Section";
 import { ButtonLink, ArrowIcon } from "../ui/Button";
 
 /**
- * Homeschool at Home — the support tier (from $19.95/month), on the home page.
+ * Homeschool+ — the support tier (from $19.95/month), on the home page. The name is
+ * read from `homeschoolAtHome.name` (owner's choice, 2026-12-05), never typed here.
  *
  * ⚠️  PLACEMENT IS AN ARGUMENT, AND IT IS DELIBERATE. This sits AFTER `TuitionTeaser`,
  * never before it. The home page sells the school first; this section catches the family
@@ -33,7 +34,7 @@ export default function HomeschoolTeaser() {
             {homeschoolAtHome.esaNote}
           </p>
           <ButtonLink href="/homeschool" variant="outline" className="mt-8">
-            See Homeschool at Home
+            See {homeschoolAtHome.name}
             <ArrowIcon />
           </ButtonLink>
         </div>

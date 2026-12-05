@@ -8,7 +8,12 @@ import { Callout } from "@/app/components/ui/Callout";
 import { ButtonLink, ExternalButtonLink } from "@/app/components/ui/Button";
 
 /**
- * HOMESCHOOL AT HOME — the support tier ($19.95 first child, $10 each additional).
+ * HOMESCHOOL+ — the support tier ($19.95 first child, $10 each additional).
+ *
+ * THE NAME IS READ, NEVER TYPED. "Homeschool+ by The VA School" (short "Homeschool+") was
+ * the owner's choice on 2026-12-05 for this tier only; `homeschoolAtHome.name` and
+ * `.fullName` in lib/site.ts are the single source, so a future rename is one edit. The
+ * identifier keeps the earlier working name because a stored enum value shares it.
  *
  * NO SOURCE DOCUMENT, DELIBERATELY. Every other marketing page traces to a section of
  * the Iowa DE accreditation package; this one does not, because the tier is a support
@@ -17,8 +22,10 @@ import { ButtonLink, ExternalButtonLink } from "@/app/components/ui/Button";
  * lib/site.ts, and the /homeschool row in docs/content-sources.md.
  *
  * SIGN-UP HAPPENS IN THE APP. This page describes the tier and links `dailyApp.signupUrl`
- * (app.vaschool.org/enroll), where the family creates an account and pays by card. It
- * must link SIGN-UP, never LOGIN — a visitor here has no account yet, and a login wall is
+ * (app.vaschool.org/enroll, with the UTM tags the app uses to attribute the sign-up to
+ * this site — see the comment on `signupUrl`), where the family creates an account and
+ * pays by card. The visible button text keeps the SHORT address; only the href is tagged.
+ * It must link SIGN-UP, never LOGIN — a visitor here has no account yet, and a login wall is
  * the worst answer to "I want to sign up". scripts/e2e/verify-homeschool.mjs asserts both.
  *
  * STATIC BY DESIGN. This page once carried a signed-timestamp form and therefore had to
@@ -28,7 +35,7 @@ import { ButtonLink, ExternalButtonLink } from "@/app/components/ui/Button";
  */
 
 export const metadata: Metadata = {
-  title: "Homeschool at Home",
+  title: homeschoolAtHome.name,
   description: `${homeschoolAtHome.monthlyFeeLabel}. ${homeschoolAtHome.summary} Iowa ESA funding does not apply to this tier.`,
 };
 
@@ -36,7 +43,7 @@ export default function HomeschoolPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Homeschool at Home"
+        eyebrow={homeschoolAtHome.fullName}
         title="Homeschool with us behind you"
         lead={`${homeschoolAtHome.positioning} ${homeschoolAtHome.monthlyFeeLabel}.`}
       >
@@ -121,7 +128,7 @@ export default function HomeschoolPage() {
         />
         <div className="mt-10">
           <ComparisonTable
-            caption="Homeschool at Home compared with full enrollment at The VA School"
+            caption={`${homeschoolAtHome.name} compared with full enrollment at The VA School`}
             columnLabels={homeschoolAtHome.comparisonColumns}
             rows={homeschoolAtHome.comparisonRows}
           />

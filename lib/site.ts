@@ -70,7 +70,7 @@ export const school = {
    * not the headline. Use these strings wherever the site says where it serves, instead
    * of typing "Storm Lake, Iowa" into a hero, footer, or meta description.
    *
-   * ⚠️  HONESTY LIMITS. Online, nationwide = Homeschool at Home (curriculum, teacher
+   * ⚠️  HONESTY LIMITS. Online, nationwide = Homeschool+ (curriculum, teacher
    * support, grading through the app). Full enrollment, the school day, and Iowa ESA are
    * IN PERSON at a campus, and today there is exactly ONE. "Opening where communities
    * need them" is a stated intent: never write "campuses" as if several exist.
@@ -129,10 +129,10 @@ export const addressLine = `${school.address.street}, ${school.address.city}, ${
  *
  *   THIS SITE          → PUBLIC INFORMATION AND FULL ENROLLMENT. The funnel that turns a
  *                        prospective family into a signed agreement, and the staff-side
- *                        admin needed to act on it. For Homeschool at Home it only
+ *                        admin needed to act on it. For Homeschool+ it only
  *                        DESCRIBES the tier and LINKS to the app's own sign-up.
  *   app.vaschool.org   → EVERYTHING FOR FAMILIES WITH AN ACCOUNT, plus self-service
- *                        Homeschool at Home sign-up and card billing (/enroll there).
+ *                        Homeschool+ sign-up and card billing (/enroll there).
  *                        Its own deployment, its own login; shares no routes with us.
  *
  * The point of the split is that each site has ONE obvious job, so neither audience has to
@@ -144,7 +144,7 @@ export const addressLine = `${school.address.street}, ${school.address.city}, ${
  *   1. PROSPECTIVE families            — no account. Send them to OUR /enroll.
  *   2. ENROLLED families               — have an account, CREATED BY THE SCHOOL after
  *                                        promotion. Send them to the app (`loginUrl`).
- *   3. HOMESCHOOL AT HOME families     — create their OWN account and pay by card in the
+ *   3. HOMESCHOOL+ families            — create their OWN account and pay by card in the
  *                                        app. Send them to `signupUrl`, never `loginUrl`.
  *
  * Rules that still hold:
@@ -156,31 +156,45 @@ export const addressLine = `${school.address.street}, ${school.address.city}, ${
  *    links `signupUrl` (a page that creates the account) and not `loginUrl`.
  *    `scripts/e2e/verify-homeschool.mjs` asserts both halves of that.
  *  - The two `/enroll` routes are different things: ours is the legally signed enrollment
- *    agreement; the app's is the Homeschool at Home subscription. Never cross-link them.
+ *    agreement; the app's is the Homeschool+ subscription. Never cross-link them.
  */
 export const dailyApp = {
   url: "https://app.vaschool.org",
   loginUrl: "https://app.vaschool.org/login",
   /**
-   * Homeschool at Home self-service sign-up (account + Stripe card billing), owned by the
-   * app. The ONLY app URL a visitor without an account may be sent to.
+   * Homeschool+ self-service sign-up (account + Stripe card billing), owned by the app.
+   * The ONLY app URL a visitor without an account may be sent to.
+   *
+   * WHY THE UTM QUERY STRING (added 2026-12-05): the app records which link a parent
+   * arrived from — first-party only, stored on the parent account, no third-party
+   * analytics — so the school can tell sign-ups that came from THIS site apart from
+   * the ones that came from the Facebook page button, whose link carries
+   * `utm_source=facebook`. Without the tag every sign-up looks the same and nobody
+   * knows which door is working.
+   *
+   * ⚠️  THE QUERY STRING IS FOR THE `href` ONLY. Wherever the address is printed for a
+   * human to read or type (`homeschoolAccess` below, the button label on /homeschool),
+   * keep the SHORT form "app.vaschool.org/enroll" — a parent typing the UTM tail by
+   * hand gains nothing and may mistype the whole thing. scripts/e2e/verify-homeschool.mjs
+   * asserts the tagged href is what the page links.
    */
-  signupUrl: "https://app.vaschool.org/enroll",
+  signupUrl:
+    "https://app.vaschool.org/enroll?utm_source=homeschool-plus.com&utm_medium=cta&utm_campaign=hsplus_signup",
   name: "School Day app",
   /** One line, used wherever the link appears. */
   purpose: "Daily check-in and the school day",
   /**
    * "Anyone with an account" rather than "already-enrolled": enrolled families get an
-   * account from the school; Homeschool at Home families create their own in the app.
+   * account from the school; Homeschool+ families create their own in the app.
    */
   audience:
-    "Anyone with an account — enrolled students and parents, and Homeschool at Home families who signed up in the app",
+    "Anyone with an account — enrolled students and parents, and Homeschool+ families who signed up in the app",
   /**
-   * What a Homeschool at Home family gets, for use on /homeschool. Kept as its own field
+   * What a Homeschool+ family gets, for use on /homeschool. Kept as its own field
    * so nobody reaches for `loginUrl` on that page — the link there is `signupUrl`.
    */
   homeschoolAccess:
-    "Homeschool at Home families use this same app. Sign up at app.vaschool.org/enroll — you create your account and pay online.",
+    "Homeschool+ families use this same app. Sign up at app.vaschool.org/enroll — you create your account and pay online.",
 } as const;
 
 /**
@@ -556,7 +570,7 @@ export const tuition = {
 } as const;
 
 /* ==========================================================================
-   HOMESCHOOL AT HOME — a SECOND product, and NOT part of the accredited school
+   HOMESCHOOL+ — a SECOND product, and NOT part of the accredited school
    ==========================================================================
    NO SOURCE DOCUMENT, AND THAT IS DELIBERATE. Every other block in this file cites
    a section of VA_School_Complete_Document_Package.pdf. This one cannot, because it
@@ -565,11 +579,14 @@ export const tuition = {
    Competent Private Instruction law. They are not enrolled students, the school does
    not report for them, and nothing here is an accreditation claim.
 
-   (This is NOT a revival of "Homeschool+ — Education of the Future", the invented
-   brand that was stripped out of this site because none of its language appeared in
-   the school's own documentation. See docs/content-sources.md. That was unsourced
-   branding applied to the ACCREDITED school; this is a separate, plainly-named
-   service that is deliberately kept outside the packet.)
+   THE NAME (decided by the owner 2026-12-05): "Homeschool+ by The VA School", short
+   form "Homeschool+". It names THIS SUPPORT TIER ONLY. It is still not the accredited
+   school's brand — the school is The VA School / Von Der Becke Academy Corp, and the
+   2025 "Homeschool+ — Education of the Future" taglines stay gone because none of that
+   language appeared in the school's own documentation (see docs/content-sources.md).
+   The rename changes nothing about the packet: the tier is the same service, kept
+   outside the submission for the same reasons as before. Read `name` and `fullName`
+   from here; never type the name into a page.
 
    ⚠️  DELIBERATELY A SIBLING OF `tuition`, NOT A ROW INSIDE IT. The first two reasons
    are hard constraints, not preferences:
@@ -595,11 +612,13 @@ export const tuition = {
    site only DESCRIBES the tier and LINKS to that page — it holds no payment code, no
    sign-up form, and no account creation for this tier. The prices below are display
    copy that must match what the app charges; the app is the source of truth for billing.
-   History: commit f5d487b ("Move Homeschool at Home sign-up to the app").
+   History: commit f5d487b (sign-up moved to the app, 2026-11-09).
    ========================================================================== */
 
 export const homeschoolAtHome = {
-  name: "Homeschool at Home",
+  name: "Homeschool+",
+  /** Full form, for first mention on a page, metadata and legal-ish copy. */
+  fullName: "Homeschool+ by The VA School",
   /** One line, for nav descriptions and card subtitles. */
   summary:
     "Standards-based curriculum, teacher support, and grading help — for families homeschooling on their own.",
@@ -630,7 +649,7 @@ export const homeschoolAtHome = {
 
   /**
    * ⚠️  SAY THIS EVERY TIME THE PRICE APPEARS. Iowa ESA money follows an ENROLLED
-   * student at an accredited nonpublic school. A Homeschool at Home family is not
+   * student at an accredited nonpublic school. A Homeschool+ family is not
    * enrolled, so ESA does not apply — and implying otherwise on a site that also
    * publishes the accreditation packet a DE reviewer reads would be a real problem.
    */
@@ -673,6 +692,11 @@ export const homeschoolAtHome = {
       title: "Mastery-based progress records",
       detail:
         "Skill-level records you can keep, so you can see progression rather than guess at it.",
+    },
+    {
+      title: "Lesson plans, worksheets and grading",
+      detail:
+        "Printable lesson pages and worksheets for math, English language arts, science, social studies, leadership and coding, with a K–8 focus. We grade what you send back.",
     },
   ],
 
@@ -743,7 +767,7 @@ export const homeschoolAtHome = {
    * THE SIDE-BY-SIDE, as data. Rendered by <ComparisonTable>, which prints a real table
    * at md+ and stacked <dl> cards below — see app/components/ui/Table.tsx.
    *
-   * ⚠️  THE COLUMN ORDER IS AN ARGUMENT. Homeschool at Home is the LEFT column and full
+   * ⚠️  THE COLUMN ORDER IS AN ARGUMENT. Homeschool+ is the LEFT column and full
    * enrollment the RIGHT, so the reader's eye finishes on the destination we want them
    * to move toward. Do not "tidy" it by putting the flagship first.
    *
@@ -751,7 +775,7 @@ export const homeschoolAtHome = {
    * real word rather than "" because an empty <th scope="col"> is announced as a blank
    * column header by a screen reader. Same convention as /higher-institute ("Component").
    */
-  comparisonColumns: ["Compare", "Homeschool at Home", "Enroll at The VA School"],
+  comparisonColumns: ["Compare", "Homeschool+", "Enroll at The VA School"],
   comparisonRows: [
     {
       label: "Monthly cost",
@@ -1075,7 +1099,7 @@ export const navigation: readonly NavItem[] = [
       { label: "How to Enroll", href: "/admissions", description: "Our four-step process" },
       { label: "Tuition & Iowa ESA", href: "/tuition", description: "$200/month and ESA funding" },
       {
-        label: "Homeschool at Home",
+        label: "Homeschool+",
         href: "/homeschool",
         description: "From $19.95/month for families homeschooling on their own",
       },
@@ -1093,7 +1117,7 @@ export const footerNav: readonly NavItem[] = [
   { label: "Higher Institute", href: "/higher-institute" },
   { label: "Staff & Instructors", href: "/staff" },
   { label: "Tuition & Iowa ESA", href: "/tuition" },
-  { label: "Homeschool at Home", href: "/homeschool" },
+  { label: "Homeschool+", href: "/homeschool" },
   { label: "Accreditation", href: "/accreditation" },
 ] as const;
 

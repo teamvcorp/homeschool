@@ -176,7 +176,7 @@ export default function AdmissionsPage() {
         </p>
       </Section>
 
-      {/* Homeschool at Home.
+      {/* Homeschool+.
 
           This page is where a family who is interested but not ready bounces, which makes
           it the single highest-value place on the site to name the cheaper option. It sits
@@ -202,7 +202,7 @@ export default function AdmissionsPage() {
           </Prose>
           <div className="mt-6">
             <ButtonLink href="/homeschool" variant="outline">
-              See Homeschool at Home
+              See {homeschoolAtHome.name}
               <ArrowIcon />
             </ButtonLink>
           </div>

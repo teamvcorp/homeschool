@@ -79,7 +79,7 @@ export default function TuitionPage() {
         </div>
       </Section>
 
-      {/* Homeschool at Home cross-link.
+      {/* Homeschool+ cross-link.
 
           ⚠️  DELIBERATELY ITS OWN SUBORDINATE SECTION, NOT A THIRD CARD IN THE HEADLINE
           GRID ABOVE. Making that grid `lg:grid-cols-3` would shrink the $200 and ESA
@@ -96,7 +96,7 @@ export default function TuitionPage() {
             <p className="mt-3">{homeschoolAtHome.esaNote}</p>
             <p className="mt-4">
               <ButtonLink href="/homeschool" variant="outline" size="sm">
-                See Homeschool at Home
+                See {homeschoolAtHome.name}
               </ButtonLink>
             </p>
           </Callout>
