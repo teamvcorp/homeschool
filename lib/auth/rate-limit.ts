@@ -183,7 +183,7 @@ export const RATE_LIMITS = {
 
   /**
    * The public enquiry forms, per IP. KEPT FOR THE NEXT ENQUIRY FORM. Its only consumer,
-   * the Homeschool at Home interest form, was removed on 2026-11-09 when sign-up moved to
+   * the Homeschool+ interest form, was removed on 2026-11-09 when sign-up moved to
    * the app, so this is currently unused. The reasoning below still holds for any future
    * public enquiry form (tour, volunteer), so keep it rather than re-deriving it.
    *

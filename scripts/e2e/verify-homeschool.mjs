@@ -1,6 +1,14 @@
 /**
- * End-to-end verification of the Homeschool at Home tier's PUBLIC COPY and its link to the
+ * End-to-end verification of the Homeschool+ tier's PUBLIC COPY and its link to the
  * app's self-service sign-up.
+ *
+ * RENAMED 2026-12-05: the tier is "Homeschool+ by The VA School" (short "Homeschool+"),
+ * read from `homeschoolAtHome.name` / `.fullName` in lib/site.ts. This file's name and
+ * that identifier keep the earlier wording on purpose — see the enum note in
+ * lib/db/enums.ts. The same change tagged the sign-up href with UTM parameters so the app
+ * can attribute a sign-up to this site rather than the Facebook page button; section 2
+ * below asserts the TAGGED href is what the page links, and that the human-readable
+ * address stays short.
  *
  * HISTORY: until 2026-11-09 this harness drove an interest form on /homeschool (honeypot,
  * stored inquiry, a monthly estimate at $20/child). Sign-up and card billing moved to the
@@ -32,7 +40,14 @@ if (!BASE.startsWith("http://localhost") && !BASE.startsWith("http://127.0.0.1")
   process.exit(1);
 }
 
+/** The BASE sign-up url. The page's href carries a UTM query string on top of it. */
 const SIGNUP_URL = "https://app.vaschool.org/enroll";
+/**
+ * Every key the tagged href must carry (see `dailyApp.signupUrl` in lib/site.ts). Checked
+ * ONE AT A TIME: React renders the `&` between them as `&amp;`, so a single joined needle
+ * would never match the HTML.
+ */
+const UTM_KEYS = ["utm_source=homeschool-plus.com", "utm_medium=cta", "utm_campaign=hsplus_signup"];
 const LOGIN_URL = "app.vaschool.org/login";
 
 async function get(path) {
@@ -61,13 +76,14 @@ function nonToggleForms(html) {
   );
 }
 
-console.log("\n=== HOMESCHOOL AT HOME — copy, sign-up link, and no form ===\n");
+console.log("\n=== HOMESCHOOL+ — copy, tagged sign-up link, and no form ===\n");
 
 /* ---------------- 1. The page renders and states the NEW price ------------ */
 
 const page = await get("/homeschool");
 check("GET /homeschool renders", page.status === 200, `status=${page.status}`);
-check("Page names the tier", page.body.includes("Homeschool at Home"));
+check("Page names the tier (short form)", page.body.includes("Homeschool+"));
+check("Page names the tier (full form)", page.body.includes("Homeschool+ by The VA School"));
 check("Page states the first-child price ($19.95)", page.body.includes("$19.95"));
 check("Page states the additional-child price ($10)", page.body.includes("$10"));
 /**
@@ -95,11 +111,27 @@ const mainMatch = page.body.match(/<main[\s>][\s\S]*?<\/main>/);
 const main = mainMatch ? mainMatch[0] : "";
 check("Page has a <main> element to inspect", main.length > 0);
 
-const signupLinks = count(main, `href="${SIGNUP_URL}"`);
+/**
+ * Counted as a PREFIX (`href="…/enroll?`) rather than an exact href, because the query
+ * string is the UTM tail and the campaign value may change; the keys are asserted next.
+ */
+const signupLinks = count(main, `href="${SIGNUP_URL}?`);
 check(
-  "BOUNDARY: page content links the app's sign-up (app.vaschool.org/enroll)",
+  "BOUNDARY: page content links the app's sign-up (app.vaschool.org/enroll?…)",
   signupLinks >= 1,
   `found ${signupLinks}`,
+);
+for (const key of UTM_KEYS) {
+  check(`ATTRIBUTION: the sign-up href carries ${key}`, main.includes(key));
+}
+/**
+ * The address a parent READS must stay short. Every "…/enroll?" in <main> must be inside
+ * an href — if the count of tagged addresses exceeds the count of tagged hrefs, someone
+ * printed the UTM tail as visible text.
+ */
+check(
+  "Printed address keeps the short form — the UTM tail appears only in hrefs",
+  count(main, "app.vaschool.org/enroll?") === signupLinks,
 );
 check(
   "BOUNDARY: page content does NOT link the app login (visitor has no account yet)",

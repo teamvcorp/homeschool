@@ -33,16 +33,16 @@ Source of record: `VA_School_Complete_Document_Package.pdf` (Iowa DE submission)
 | `taekwondoRanks` | Doc 6 Template D | Belt progression |
 | `instructors` | Doc 5 §5.3 | Instructor log + compliance |
 | `partnerships` | Doc 8 | Employer MOUs |
-| `inquiries` | Doc 4, Doc 5, **plus Homeschool at Home (no source doc)** | Tour / volunteer / partnership enquiries, and **legacy** Homeschool at Home interest forms (none written since 2026-11-09) |
+| `inquiries` | Doc 4, Doc 5, **plus Homeschool+ (no source doc)** | Tour / volunteer / partnership enquiries, and **legacy** Homeschool+ interest forms (none written since 2026-11-09) |
 | `auditLog` | Doc 6 §6.1 | Append-only access trail |
 | `rateLimits` | — | Abuse counters (TTL) |
 | `emailQueue` | — | Failed-send retry |
 | `authTokens` | — | Emailed capability links — reset / setup / resume (TTL) |
 | `translations` | — | Cached machine translations of public copy (deliberately no TTL) |
 
-### `inquiries` — the Homeschool at Home rows are legacy
+### `inquiries` — the Homeschool+ (`homeschoolAtHome`) rows are legacy
 
-From 2026-08 to 2026-11-09 the Homeschool at Home interest form (`lib/actions/inquiry.ts`,
+From 2026-08 to 2026-11-09 the Homeschool+ interest form (`lib/actions/inquiry.ts`,
 now deleted) was the only producer of inquiries. Sign-up for that tier then moved to the
 School Day app (app.vaschool.org/enroll, Stripe card billing) — see
 commit `f5d487b`. **Nothing on this site writes inquiries now.** The
@@ -50,7 +50,10 @@ collection, its `status_createdAt` index, `inquiryNotificationEmail`, and `/api/
 remain for existing rows and for any future enquiry form.
 
 Existing `type: "homeschoolAtHome"` rows are **sales leads, not applications**, and still
-render in `/admin/inquiries`. Nothing may promote such a row into `students` or
+render in `/admin/inquiries`. **The stored value keeps the tier's earlier name.** The tier
+was renamed "Homeschool+" on 2026-12-05; only the label moved with it (`INQUIRY_TYPE_LABELS`
+in `lib/db/enums.ts`, now "Homeschool+ (formerly Homeschool at Home)"), because renaming
+the value would orphan every existing row. Nothing may promote such a row into `students` or
 `enrollmentApplications`. Their `details` keys are historical: `childCount`, `gradeLevels`,
 `nearestTown`, `taekwondoInterest`, `currentSituation`, `monthlyEstimate` (computed at the
 **old** `childCount × $20` — not a billing figure), `acknowledgedIndependentStatus`, `source`.

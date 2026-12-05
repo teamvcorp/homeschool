@@ -102,7 +102,7 @@ export interface InquiryListItem {
  * contains a field the view does not render" rule — and it is safe only because of what
  * `details` is allowed to hold. It is free-form `Record<string, string>`.
  *
- * LEGACY KEYS: the only producer so far was the Homeschool at Home interest form (removed
+ * LEGACY KEYS: the only producer so far was the Homeschool+ interest form (removed
  * 2026-11-09 — sign-up moved to the app). Its rows hold a child count, grade levels, a
  * TOWN, a Taekwondo preference, and a monthly estimate at the OLD $20/child price. Those
  * rows are still rendered here; treat the estimate as historical, not a billing figure.

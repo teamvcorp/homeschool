@@ -83,7 +83,7 @@ export default async function AdminDashboardPage() {
             {
               label: "Open inquiries",
               value: openInquiries,
-              hint: "Tours, volunteers, Homeschool at Home",
+              hint: "Tours, volunteers, Homeschool+",
               /* Until /admin/inquiries existed this number could only climb — nothing
                  could read a row, let alone move it off "new". */
               href: "/admin/inquiries" as const,

@@ -23,7 +23,7 @@ const STATUS_STYLES: Record<string, string> = {
 /**
  * The inquiry inbox.
  *
- * WHY THIS PAGE EXISTS: the Homeschool at Home interest form was the first thing in this
+ * WHY THIS PAGE EXISTS: the Homeschool+ interest form was the first thing in this
  * codebase that wrote an `inquiries` row. That form was removed on 2026-11-09 (sign-up
  * moved to app.vaschool.org/enroll), but its rows remain and must stay readable here. Without a screen, every submission would be
  * invisible — the dashboard's "Open inquiries" count would climb forever, nothing could
@@ -34,7 +34,7 @@ const STATUS_STYLES: Record<string, string> = {
  * ⚠️  ADMIN ONLY, GATED ON `financials:read`, WHICH IS DELIBERATE AND NOT AN OVERSIGHT.
  * `applications:read` would have been the obvious pick, but instructors hold it, and an
  * inquiry row carries a family's name, email, phone, town and circumstances before they
- * are anyone's student. A Homeschool at Home row additionally exists to set up billing,
+ * are anyone's student. A Homeschool+ row additionally exists to set up billing,
  * which is squarely `financials:read` — held by admin alone (see ROLE_CAPABILITIES).
  *
  * If the school later wants instructors to see instructor/volunteer inquiries, that is a
@@ -79,8 +79,8 @@ export default async function InquiriesPage({
       >
         <h1 className="font-serif text-3xl font-bold text-navy-900">Inquiries</h1>
         <p className="mt-2 leading-relaxed text-ink-muted">
-          Tours, volunteers, partnerships, and legacy Homeschool at Home interest forms.
-          None of these is an enrollment application. New Homeschool at Home families sign
+          Tours, volunteers, partnerships, and legacy Homeschool+ interest forms.
+          None of these is an enrollment application. New Homeschool+ families sign
           up and pay in the School Day app, not here.
         </p>
 
@@ -119,7 +119,7 @@ export default async function InquiriesPage({
               No inquiries {activeStatus ? `with status "${activeStatus}"` : "yet"}
             </h2>
             <p className="mx-auto mt-2 max-w-md leading-relaxed text-ink-muted">
-              Legacy Homeschool at Home interest forms appear here. New sign-ups for that
+              Legacy Homeschool+ interest forms appear here. New sign-ups for that
               tier happen in the School Day app.
             </p>
           </div>

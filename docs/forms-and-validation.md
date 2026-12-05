@@ -45,9 +45,9 @@ So the checks are deliberately asymmetric:
 | Submit — *attempt* | ✓ | ✓ | ✓ | **yes (2s)** | 30/hr per IP |
 | Submit — *stored application* | — | — | — | — | 10/hr per IP, 8/day per email |
 | Outbound enrollment email | — | — | — | — | 40/day globally (never rejects a family) |
-| ~~Homeschool at Home interest~~ (removed 2026-11-09) | ✓ | ✓ | ✓ | **no** | 10/hr per IP, 5/day per email |
+| ~~Homeschool+ interest~~ (removed 2026-11-09) | ✓ | ✓ | ✓ | **no** | 10/hr per IP, 5/day per email |
 
-**The interest form was removed on 2026-11-09** — Homeschool at Home sign-up moved to the
+**The interest form was removed on 2026-11-09** — Homeschool+ sign-up moved to the
 app. Its reasoning is kept below for the next public enquiry form. It skipped the fill-time floor for the same reason
 a wizard step does: it opens with name, email and phone — the exact autofill-prone shape
 of the 2026-08-05 incident — and nothing gates it, so there is no review page to read and

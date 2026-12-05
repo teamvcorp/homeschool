@@ -21,7 +21,7 @@ and the accreditation packet render from it, so they cannot disagree.
 | `/higher-institute` | Doc 7 | Premise, eligibility (§7.2), two-year framework (§7.3), four pathways (§7.4), dual enrollment (§7.5), completion (§7.6) |
 | `/admissions` | Doc 4 §4.2 | Who we serve, four-step process, non-discrimination, cohort placement |
 | `/tuition` | Doc 4 §4.3 | $200/month, Iowa ESA explainer, hardship, cross-link to `/homeschool` |
-| `/homeschool` | **No source document — deliberately outside the packet** | Homeschool at Home, the support tier ($19.95 first child, $10 each additional; sign-up and billing in the app). See below. |
+| `/homeschool` | **No source document — deliberately outside the packet** | Homeschool+ by The VA School, the support tier ($19.95 first child, $10 each additional; sign-up and billing in the app; named 2026-12-05). See below. |
 | `/contact` | Doc 4 §4.1 | Address, phone, email, ways to get in touch |
 | `/enroll` | Doc 9 | Enrollment entry point (**interim** — Phase 4 replaces the body with the wizard) |
 | `/accreditation` | All | Packet index |
@@ -56,26 +56,29 @@ Future"**, positioned as "a revolutionary collaboration between martial arts sch
 K-12 education, and advanced coursework." None of that language appears in the
 school's own documentation.
 
-| Old | Now | Why |
+| Old (2025 site) | Now | Why |
 |---|---|---|
-| "Homeschool+" | The VA School / Von Der Becke Academy Corp | The actual legal and operating names |
+| "Homeschool+" as the name of **the school** | The VA School / Von Der Becke Academy Corp. ("Homeschool+" returned on 2026-12-05 as the name of the **support tier only** — see below) | The actual legal and operating names |
 | "Education of the Future" | "We don't lower the bar. We raise the student." | The school's real tagline |
 | Four Pillars: Collaboration, Leadership, Critical Thinking, Problem Solving | The six philosophy convictions from Doc 2 §2.3 | The old four were generic education buzzwords absent from the source material; the real six are specific and argumentative |
 | Four Programs: Robotics, AI & Programming, Mechanics, Micro Societies | Core academic subjects first, then enrichment | The old framing advertised enrichment as the whole curriculum, understating the academic scope |
 | "Transparency" section | Folded into `/about` and `/accreditation` | The strongest transparency claim is publishing the actual submission |
 | `EnrollLink` → external Taekwondo membership page | `/enroll` | Enrollment is the school's own process, not a redirect to a dojo signup |
 
-### `/homeschool` is not a revival of "Homeschool+"
+### `/homeschool` — "Homeschool+ by The VA School", the support tier (named 2026-12-05)
 
-Read this before deciding the Homeschool at Home tier is a regression of the cleanup
-above and reverting it. It is not the same thing, and the difference is the whole point:
+On 2026-12-05 the owner named the support tier **"Homeschool+ by The VA School"**
+(short form "Homeschool+"). The name applies to the tier and to nothing else. Read this
+before deciding that brings the 2025 brand above back and reverting it. It does not, and
+the difference is the whole point:
 
-|  | "Homeschool+" (removed) | Homeschool at Home (current) |
+|  | "Homeschool+ — Education of the Future" (2025 site, removed) | Homeschool+ by The VA School (current) |
 |---|---|---|
-| What it was | Invented branding applied to **the accredited school itself** | A separate **support service** the corporation sells |
-| Source | None — the language appeared nowhere in the school's documentation | None either, **and it says so, on purpose** |
+| What it is | Invented branding applied to **the accredited school itself** | The name of a separate **support service** the corporation sells; the school keeps its own name |
+| Source | None — the language appeared nowhere in the school's documentation | The name is an owner decision (2026-12-05). The tier itself has no source document, **and it says so, on purpose** |
 | Appears in the packet? | Yes — it *was* the public face of the school | **No.** `/accreditation`, `/handbook`, and `lib/content/accreditation.tsx` are untouched |
 | Who the family is | A prospective VA School student | An independent homeschooler under Iowa CPI; the school is **not** their school of record |
+| Taglines | "Education of the Future", the "revolutionary collaboration" line, the four pillars | **Still removed.** The rename carries none of the 2025 copy back; the tier's copy is unchanged |
 
 The rule this obeys is rule 2 below: do not change a factual claim about the accredited
 school without checking the filed PDF. A $19.95/month service that is explicitly *not*
@@ -84,7 +87,10 @@ accredited school at all — so it needs no source document, and it must stay ou
 packet until and unless Document 4 §4.3 is actually amended.
 
 The structured data lives in `homeschoolAtHome` in `lib/site.ts`, whose banner comment
-carries the same warning and the list of files that may never import it.
+carries the same warning and the list of files that may never import it. Pages read the
+name from `homeschoolAtHome.name` and `.fullName`; nothing types it by hand. The
+identifier, and the stored `inquiries.type` value, keep the tier's earlier working name —
+see `data-dictionary.md`.
 
 **If the tier is ever folded into the submission**, the order is: amend the source PDF
 first, then `lib/content/accreditation.tsx` and `/handbook`, then this table. Never the

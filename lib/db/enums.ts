@@ -261,10 +261,13 @@ export const INQUIRY_TYPES = [
   "volunteer",
   "employerPartnership",
   /**
-   * LEGACY — Homeschool at Home interest forms, written before 2026-11-09. Sign-up for
-   * that tier now happens in the app (app.vaschool.org/enroll) and nothing on this site
-   * writes this type any more. KEPT so existing rows still validate and render in the
-   * admin inbox — do not remove it while such rows exist.
+   * LEGACY — interest forms for the Homeschool+ tier, written before 2026-11-09 under
+   * the tier's earlier name. The VALUE keeps that name on purpose: it is stored on every
+   * existing row, so renaming it (the tier became "Homeschool+" on 2026-12-05) would
+   * orphan them — only the LABEL below moved. Sign-up for that tier now happens in the
+   * app (app.vaschool.org/enroll) and nothing on this site writes this type any more.
+   * KEPT so existing rows still validate and render in the admin inbox — do not remove
+   * it while such rows exist.
    *
    * NOT an enrollment. Nothing downstream may promote it into `students` or
    * `enrollmentApplications`.
@@ -290,7 +293,7 @@ export const INQUIRY_TYPE_LABELS: Record<InquiryType, string> = {
   instructor: "instructor",
   volunteer: "volunteer",
   employerPartnership: "employer partnership",
-  homeschoolAtHome: "Homeschool at Home",
+  homeschoolAtHome: "Homeschool+ (formerly Homeschool at Home)",
 };
 
 export const INQUIRY_STATUSES = ["new", "contacted", "closed"] as const;
