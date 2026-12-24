@@ -55,7 +55,7 @@ export const en = {
   "email.confirmation.step4.detail":
     "Confirmed upon receipt of the signed Enrollment Agreement and the first monthly contribution.",
   "email.confirmation.body2":
-    "Enrollment is confirmed once we have met and the first monthly contribution of ${monthlyContribution} is received. If you indicated Iowa ESA funding, remember that the application is made directly through the Iowa Department of Education — tell us what documentation you need and we will provide it.",
+    "Enrollment is confirmed once we have met and the first monthly contribution of ${monthlyContribution} is received. If you asked to use state school-choice funding, remember that the application is made directly through your state's program (in Iowa, the Department of Education) — tell us what documentation you need and we will provide it.",
 
   /* ----------------------------- status emails ----------------------------- */
 
@@ -76,7 +76,7 @@ export const en = {
     "We will contact you directly to agree a time that suits you. The meeting is a conversation, not a test — it is where we get to know your student and answer your questions.",
   "email.intake.bringHeading": "Please bring",
   "email.intake.bring1":
-    "Immunization records, or a valid Iowa exemption certificate.",
+    "Immunization records, or a valid exemption certificate from your state.",
   "email.intake.bring2":
     "Any previous school records or assessments you would like us to see.",
   "email.intake.bring3": "Your questions. Bring all of them.",
@@ -87,7 +87,7 @@ export const en = {
   "email.accepted.body1":
     "Thank you, {guardianName}. Following the intake meeting and assessment, we are pleased to offer {studentName} a place at {schoolName}.",
   "email.accepted.body2":
-    "Enrollment is confirmed once the first monthly family contribution of ${monthlyContribution} is received. If you indicated Iowa ESA funding, that application is made directly through the Iowa Department of Education — tell us what documentation you need and we will provide it.",
+    "Enrollment is confirmed once the first monthly family contribution of ${monthlyContribution} is received. If you asked to use state school-choice funding, that application is made directly through your state's program (in Iowa, the Department of Education) — tell us what documentation you need and we will provide it.",
   "email.accepted.body3":
     "We will be in touch shortly to confirm the start date and what to expect on the first day.",
 

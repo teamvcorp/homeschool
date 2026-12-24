@@ -29,7 +29,7 @@ export const metadata: Metadata = {
  * family with three children would otherwise retype the same address three times. It
  * carries forward only guardian, address, and medical-provider details — never medical
  * history, never a signature, never a media-release choice, and never the funding election
- * (the Iowa ESA is a per-student account, so that decision is per-student).
+ * (school-choice funding such as an ESA is per-student, so that decision is per-student).
  *
  * ⚠️  THE COPY BELOW IS A PROMISE ABOUT lib/enrollment/draft.ts → siblingSeed(). If that
  * list changes, this text changes in the same commit. It also names WHICH STEP the carried
@@ -75,10 +75,10 @@ export default async function EnrollmentSubmittedPage({
         <Prose className="mt-10">
           <p>
             Enrollment is confirmed once we have met and the first monthly
-            contribution of ${tuition.monthlyContribution} is received. If you
-            indicated Iowa ESA funding, that application goes directly to the Iowa
-            Department of Education &mdash; tell us what documentation you need and we
-            will provide it.
+            contribution of ${tuition.monthlyContribution} is received. If you asked
+            to use state school-choice funding, that application goes directly to
+            your state&rsquo;s program (in Iowa, the Department of Education) &mdash;
+            tell us what documentation you need and we will provide it.
           </p>
           <p>
             Bring immunization records, or a valid exemption, to your intake meeting.

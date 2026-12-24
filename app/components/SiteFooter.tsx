@@ -101,7 +101,7 @@ export default function SiteFooter() {
               <ArrowIcon />
             </ButtonLink>
             <p className="mt-4 text-xs leading-relaxed text-navy-400">
-              Iowa ESA funding accepted.{" "}
+              Minimum $200 per student per month.{" "}
               <Link href="/tuition" className="underline hover:text-navy-200">
                 See tuition
               </Link>

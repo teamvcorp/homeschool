@@ -17,7 +17,7 @@ import { ButtonLink, ExternalButtonLink } from "@/app/components/ui/Button";
  *
  * NO SOURCE DOCUMENT, DELIBERATELY. Every other marketing page traces to a section of
  * the Iowa DE accreditation package; this one does not, because the tier is a support
- * SERVICE sold to families who remain independent homeschoolers under Iowa CPI. It is
+ * SERVICE sold to families who remain independent homeschoolers under their state's law. It is
  * kept out of the packet on purpose — see the banner comment on `homeschoolAtHome` in
  * lib/site.ts, and the /homeschool row in docs/content-sources.md.
  *
@@ -36,7 +36,7 @@ import { ButtonLink, ExternalButtonLink } from "@/app/components/ui/Button";
 
 export const metadata: Metadata = {
   title: homeschoolAtHome.name,
-  description: `${homeschoolAtHome.monthlyFeeLabel}. ${homeschoolAtHome.summary} Iowa ESA funding does not apply to this tier.`,
+  description: `${homeschoolAtHome.monthlyFeeLabel}. ${homeschoolAtHome.summary}`,
 };
 
 export default function HomeschoolPage() {
@@ -71,7 +71,7 @@ export default function HomeschoolPage() {
             items={[
               { label: "Monthly fee", value: homeschoolAtHome.monthlyFeeLabel },
               { label: "Billing", value: homeschoolAtHome.monthlyFeeNote },
-              { label: "Iowa ESA", value: homeschoolAtHome.esaNote },
+              { label: "State funding", value: homeschoolAtHome.esaNote },
               {
                 label: "What this is not",
                 value: homeschoolAtHome.independenceStatement,
@@ -140,10 +140,10 @@ export default function HomeschoolPage() {
         <SectionHeading eyebrow="Your legal position" title="You are still the school" />
         <div className="mt-6">
           {/* `statute` is this site's citation style — the right register for a statement
-              about a family's legal responsibilities. No Iowa Code section number is
-              cited here on purpose: an unverified statutory reference on a public page is
+              about a family's legal responsibilities. No statute is named or
+              cited here on purpose — the tier is sold in every state, and an unverified statutory reference on a public page is
               worse than none. See docs/content-sources.md. */}
-          <Callout variant="statute" title="Competent Private Instruction">
+          <Callout variant="statute" title="Independent homeschooling">
             {homeschoolAtHome.independenceStatement}
           </Callout>
           <div className="mt-6">
@@ -187,7 +187,7 @@ export default function HomeschoolPage() {
             {homeschoolAtHome.stepUp.ctaLabel}
           </ButtonLink>
           <ButtonLink href="/tuition" variant="ghostOnNavy" size="lg">
-            Tuition &amp; Iowa ESA
+            Tuition &amp; Funding
           </ButtonLink>
         </div>
       </Section>

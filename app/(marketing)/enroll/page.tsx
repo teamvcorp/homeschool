@@ -13,7 +13,7 @@ import { getLocale } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Enroll",
-  description: `Begin enrollment at The VA School. ${tuition.monthlyContributionLabel}, with Iowa ESA funding accepted.`,
+  description: `Begin enrollment at The VA School. Minimum family contribution of ${tuition.monthlyContributionLabel}.`,
 };
 
 /**
@@ -150,7 +150,7 @@ export default async function EnrollPage({ searchParams }: PageProps<"/enroll">)
                   {
                     label: "Funding",
                     items: [
-                      "Whether you intend to apply for Iowa ESA funding, pay directly, or request hardship consideration",
+                      "Whether you will pay the contribution directly, want to ask about a state program, or request hardship consideration",
                     ],
                   },
                   {
@@ -180,8 +180,8 @@ export default async function EnrollPage({ searchParams }: PageProps<"/enroll">)
 
             <div className="mt-6">
               <Callout title="Immunization paperwork" variant="statute">
-                Iowa law requires documentation of either immunization compliance or a
-                valid exemption. Bring it to your intake meeting &mdash; there is
+                Your state&rsquo;s law requires documentation of either immunization
+                compliance or a valid exemption. Bring it to your intake meeting &mdash; there is
                 nothing to upload here, and we do not ask you to email medical records.
               </Callout>
             </div>

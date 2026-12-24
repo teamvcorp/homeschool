@@ -138,7 +138,7 @@ export default function ContactPage() {
                 [
                   {
                     title: "Enroll a student",
-                    body: "Start the application online. It takes about fifteen minutes and includes the Iowa ESA election.",
+                    body: "Start the application online. It takes about fifteen minutes and asks how tuition will be funded.",
                     href: "/enroll",
                     label: "Begin enrollment",
                     internal: true,

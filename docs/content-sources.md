@@ -20,7 +20,7 @@ and the accreditation packet render from it, so they cannot disagree.
 | `/staff` | Doc 5 | Head of School (§5.1), instructor requirements (§5.2), instructor log (§5.3), recruitment |
 | `/higher-institute` | Doc 7 | Premise, eligibility (§7.2), two-year framework (§7.3), four pathways (§7.4), dual enrollment (§7.5), completion (§7.6) |
 | `/admissions` | Doc 4 §4.2 | Who we serve, four-step process, non-discrimination, cohort placement |
-| `/tuition` | Doc 4 §4.3 | $200/month, Iowa ESA explainer, hardship, cross-link to `/homeschool` |
+| `/tuition` | Doc 4 §4.3 | $200/month, stated as a **minimum** contribution; **no funding is promised and no state-program dollar figure appears** (owner's rule 2026-12-24, see `funding` in `lib/site.ts`; the filed §4.3 Iowa ESA wording stays only in the packet and `/handbook`), hardship, cross-link to `/homeschool` |
 | `/homeschool` | **No source document — deliberately outside the packet** | Homeschool+ by The VA School, the support tier ($19.95 first child, $10 each additional; sign-up and billing in the app; named 2026-12-05). See below. |
 | `/contact` | Doc 4 §4.1 | Address, phone, email, ways to get in touch |
 | `/enroll` | Doc 9 | Enrollment entry point (**interim** — Phase 4 replaces the body with the wizard) |

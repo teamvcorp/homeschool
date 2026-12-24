@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { school, tuition, homeschoolAtHome } from "@/lib/site";
+import { school, tuition, funding, homeschoolAtHome } from "@/lib/site";
 import { PageHeader, Prose } from "@/app/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/app/components/ui/Section";
 import { DataTable } from "@/app/components/ui/Table";
@@ -10,17 +10,17 @@ import { CTABand } from "@/app/components/ui/CTABand";
 
 /** Source: accreditation package Document 4 §4.3 — Tuition & Fees. */
 export const metadata: Metadata = {
-  title: "Tuition & Iowa ESA",
-  description: `${tuition.monthlyContributionLabel} family contribution, with Iowa Education Savings Account funding of approximately $${tuition.esaEstimate.toLocaleString()} per student per year. Financial hardship consideration available.`,
+  title: "Tuition & Funding",
+  description: `${funding.minimumLabel} family contribution. ${funding.short}`,
 };
 
 export default function TuitionPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Tuition &amp; Iowa ESA"
+        eyebrow="Tuition &amp; Funding"
         title="What enrollment costs"
-        lead="For most Iowa families, Iowa's Education Savings Account program is the difference between this school being affordable and being out of reach. Here is exactly how the numbers work."
+        lead="A minimum family contribution of $200 per student per month, the same in every state. We promise no outside funding."
       />
 
       {/* Headline numbers */}
@@ -28,7 +28,7 @@ export default function TuitionPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-line bg-white p-8">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-subtle">
-              Monthly family contribution
+              Minimum monthly family contribution
             </p>
             <p className="mt-3 font-serif text-5xl font-bold text-navy-900">
               ${tuition.monthlyContribution}
@@ -43,17 +43,14 @@ export default function TuitionPage() {
 
           <div className="rounded-2xl border border-line border-l-4 border-l-gold-400 bg-white p-8">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">
-              Iowa Education Savings Account
+              {funding.label}
             </p>
-            <p className="mt-3 font-serif text-5xl font-bold text-navy-900">
-              ~${tuition.esaEstimate.toLocaleString()}
-              <span className="ml-2 align-middle text-base font-medium text-ink-subtle">
-                per student / year
-              </span>
+            {/* No dollar figure, for any state — see the PROMISE NOTHING rule on
+                `funding` in lib/site.ts. */}
+            <p className="mt-3 font-serif text-4xl font-bold text-navy-900">
+              {funding.amountLabel}
             </p>
-            <p className="mt-4 leading-relaxed text-ink-muted">
-              {tuition.esaNote}
-            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">{funding.note}</p>
           </div>
         </div>
 
@@ -64,11 +61,11 @@ export default function TuitionPage() {
             rowHeaders
             rows={[
               [
-                "Monthly family contribution",
+                "Minimum monthly family contribution",
                 tuition.monthlyContributionLabel,
                 tuition.monthlyContributionNote,
               ],
-              ["Iowa ESA tuition", tuition.esaEstimateLabel, tuition.esaNote],
+              [funding.label, funding.amountLabel, funding.note],
               [
                 "Financial hardship consideration",
                 "Available on request",
@@ -103,58 +100,33 @@ export default function TuitionPage() {
         </div>
       </Section>
 
-      {/* ESA explainer */}
+      {/* State funding — stated as what we do NOT promise (owner's rule, 2026-12-24). */}
       <Section tone="muted">
         <SectionHeading
-          eyebrow="Iowa school choice"
-          title="How the ESA program works"
-          lead="Iowa's Education Savings Account program directs per-pupil state funding to the school a family actually chooses."
+          eyebrow="State funding"
+          title="What we do not promise"
+          lead={funding.note}
         />
 
         <div className="mt-8 max-w-3xl">
           <Prose>
-            <h3>The short version</h3>
-            <p>
-              Iowa families may apply for an Education Savings Account that covers
-              tuition at an accredited nonpublic school. The funds are paid toward
-              the school your student attends, rather than to the district they
-              would otherwise have been assigned to.
-            </p>
-
-            <h3>What you do</h3>
             <ul>
               <li>
-                Apply for the ESA <strong>directly through the Iowa Department
-                of Education</strong> — the school cannot apply on your behalf.
+                State programs are run by each state, with their own rules. Any
+                application is made <strong>by the family, directly to the
+                state</strong> &mdash; the school cannot apply on your behalf.
               </li>
               <li>
-                Indicate your ESA intention on your enrollment application so we
-                know to expect it.
+                Whether you look into a program or not, the monthly family
+                contribution is what enrollment costs.
               </li>
               <li>
-                Request any documentation you need from us. We will provide
-                whatever the application requires.
+                Our accreditation submission is{" "}
+                <Link href="/accreditation">published openly</Link>, so you can
+                see exactly where the school stands.
               </li>
             </ul>
-
-            <h3>What we are doing</h3>
-            <p>
-              ESA funding requires that the receiving school be accredited. The VA
-              School is pursuing Iowa Department of Education accreditation for
-              exactly this reason &mdash; so that families choosing us are not
-              penalized financially for it. Our full accreditation submission is{" "}
-              <Link href="/accreditation">published openly</Link>.
-            </p>
           </Prose>
-        </div>
-
-        <div className="mt-10 max-w-3xl">
-          <Callout title="An honest caveat" variant="statute">
-            The ~${tuition.esaEstimate.toLocaleString()} figure is a current
-            estimate, and ESA award amounts are set by the State of Iowa rather
-            than by us. Confirm current amounts and eligibility with the Iowa
-            Department of Education before treating any figure here as final.
-          </Callout>
         </div>
       </Section>
 
@@ -190,7 +162,7 @@ export default function TuitionPage() {
 
       <CTABand
         title="Ready to start?"
-        lead="Your enrollment application includes the ESA election — you can indicate your funding intention as you go."
+        lead="Your enrollment application asks how the contribution will be paid — you can indicate your intention as you go."
       />
     </>
   );

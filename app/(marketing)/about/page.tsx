@@ -138,7 +138,7 @@ export default function AboutPage() {
 
           <div>
             <SectionHeading
-              eyebrow="Partnerships & funding"
+              eyebrow="Partnerships &amp; accreditation"
               title="Why accreditation matters now"
             />
             <Prose className="mt-6">
@@ -149,14 +149,13 @@ export default function AboutPage() {
               </p>
               <p>
                 The school is now formalizing its independent accreditation status
-                to participate directly in Iowa&rsquo;s Education Savings Account
-                (ESA) program &mdash; so that per-pupil funding flows to the
-                environment where instruction is actually provided.
+                as a school in its own right.
               </p>
             </Prose>
             <div className="mt-6">
               <Callout title="Currently in process">
-                Accreditation with the Iowa Department of Education is underway.
+                Accreditation with the Iowa Department of Education, the state of
+                our first campus, is underway.
                 Our full submission is published openly &mdash; you can read every
                 document we filed.
               </Callout>

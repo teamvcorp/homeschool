@@ -41,7 +41,7 @@ export const es = {
   "email.confirmation.step4.detail":
     "Se confirma al recibir el Acuerdo de Inscripción firmado y la primera contribución mensual.",
   "email.confirmation.body2":
-    "La inscripción se confirma una vez que nos hayamos reunido y se haya recibido la primera contribución mensual de ${monthlyContribution}. Si indicó que solicitará fondos ESA de Iowa, recuerde que esa solicitud se hace directamente ante el Departamento de Educación de Iowa; díganos qué documentación necesita y se la proporcionaremos.",
+    "La inscripción se confirma una vez que nos hayamos reunido y se haya recibido la primera contribución mensual de ${monthlyContribution}. Si pidió usar fondos estatales de elección escolar, recuerde que esa solicitud se hace directamente ante el programa de su estado (en Iowa, el Departamento de Educación); díganos qué documentación necesita y se la proporcionaremos.",
 
   /* ----------------------------- status emails ----------------------------- */
 
@@ -54,7 +54,7 @@ export const es = {
     "Nos pondremos en contacto con usted directamente para acordar una hora que le convenga. La reunión es una conversación, no un examen: es donde conocemos a su estudiante y respondemos a sus preguntas.",
   "email.intake.bringHeading": "Por favor traiga",
   "email.intake.bring1":
-    "El registro de vacunas, o un certificado de exención válido de Iowa.",
+    "El registro de vacunas, o un certificado de exención válido de su estado.",
   "email.intake.bring2":
     "Cualquier expediente escolar o evaluación anterior que desee mostrarnos.",
   "email.intake.bring3": "Sus preguntas. Todas ellas.",
@@ -64,7 +64,7 @@ export const es = {
   "email.accepted.body1":
     "Gracias, {guardianName}. Después de la reunión inicial y la evaluación, nos complace ofrecer a {studentName} un lugar en {schoolName}.",
   "email.accepted.body2":
-    "La inscripción se confirma una vez recibida la primera contribución familiar mensual de ${monthlyContribution}. Si indicó que solicitará fondos ESA de Iowa, esa solicitud se hace directamente ante el Departamento de Educación de Iowa; díganos qué documentación necesita y se la proporcionaremos.",
+    "La inscripción se confirma una vez recibida la primera contribución familiar mensual de ${monthlyContribution}. Si pidió usar fondos estatales de elección escolar, esa solicitud se hace directamente ante el programa de su estado (en Iowa, el Departamento de Educación); díganos qué documentación necesita y se la proporcionaremos.",
   "email.accepted.body3":
     "Nos comunicaremos con usted en breve para confirmar la fecha de inicio y qué esperar el primer día.",
 
