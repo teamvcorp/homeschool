@@ -148,6 +148,20 @@ export const guardianStepSchema = z.object({
  * is a radio group. Rendering it as checkboxes would let a family submit a
  * contradiction we would then have to interpret.
  */
+/**
+ * What `intendsToApply` MEANS for a family outside Iowa, for read-only displays (the
+ * review step, the admin application view, the executed-agreement pages).
+ *
+ * One stored value, two meanings: an Iowa family chose "we intend to apply for Iowa ESA
+ * funding"; everyone else chose "we would like to use a state program if one is
+ * available". Showing the Iowa label on a Texas family's record would put words on a
+ * signed record that the family never saw. Decide by the family's STATE before signing,
+ * and by the stored CONSENT VERSION after (records before 2026-11-09 have no state; all
+ * of those are Iowa-version).
+ */
+export const NATIONAL_FUNDING_REQUEST_LABEL =
+  "Asked to use a state school-choice program, if one is available";
+
 export const fundingStepSchema = z.object({
   esaElection: z.enum(ESA_ELECTIONS, {
     error: "Choose one funding option",

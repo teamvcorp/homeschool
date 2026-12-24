@@ -8,6 +8,8 @@ import { toApplicationDetail } from "@/lib/dto";
 import { logAudit } from "@/lib/audit";
 import { APPLICATION_TRANSITIONS, ACKNOWLEDGMENT_KEYS } from "@/lib/db/enums";
 import { getAgreement } from "@/lib/enrollment/agreement";
+import { IOWA_CONSENT_VERSION } from "@/lib/enrollment/agreement-text";
+import { NATIONAL_FUNDING_REQUEST_LABEL } from "@/lib/validation/enrollment";
 import { stateName } from "@/lib/us-states";
 import { LOCALE_LABELS } from "@/lib/i18n/locales";
 import SecureHeader from "@/app/components/secure/SecureHeader";
@@ -254,7 +256,16 @@ export default async function ApplicationDetailPage({
               <div className="mt-3">
                 <FactList
                   items={[
-                    { label: "Election", value: ESA_LABELS[a.esaElection] ?? a.esaElection },
+                    {
+                      label: "Election",
+                      // By the version the family signed: outside Iowa this option
+                      // was a request to use a state program, not an Iowa ESA claim.
+                      value:
+                        a.esaElection === "intendsToApply" &&
+                        a.signature.consentVersion !== IOWA_CONSENT_VERSION
+                          ? NATIONAL_FUNDING_REQUEST_LABEL
+                          : (ESA_LABELS[a.esaElection] ?? a.esaElection),
+                    },
                   ]}
                 />
               </div>

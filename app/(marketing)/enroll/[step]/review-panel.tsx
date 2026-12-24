@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { cohorts, tuition } from "@/lib/site";
 import { ACKNOWLEDGMENT_KEYS } from "@/lib/db/enums";
-import { stateName } from "@/lib/us-states";
-import { stepHref, type StepSlug } from "@/lib/validation/enrollment";
+import { stateName, IOWA } from "@/lib/us-states";
+import {
+  stepHref,
+  NATIONAL_FUNDING_REQUEST_LABEL,
+  type StepSlug,
+} from "@/lib/validation/enrollment";
 import { ButtonLink, ArrowIcon } from "@/app/components/ui/Button";
 import { Callout } from "@/app/components/ui/Callout";
 
@@ -148,7 +152,11 @@ export default function ReviewPanel({
             label: "Election",
             value:
               typeof data.esaElection === "string"
-                ? (ESA_LABELS[data.esaElection] ?? "—")
+                ? // Outside Iowa the first option was worded as a request, not an Iowa
+                  // ESA application — show the family the choice they actually made.
+                  data.esaElection === "intendsToApply" && data.guardianState !== IOWA
+                  ? NATIONAL_FUNDING_REQUEST_LABEL
+                  : (ESA_LABELS[data.esaElection] ?? "—")
                 : "—",
           },
         ]}

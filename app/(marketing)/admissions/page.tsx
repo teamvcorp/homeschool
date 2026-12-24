@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   school,
   admissionsSteps,
-  nonDiscrimination,
+  nonDiscriminationNational,
   cohorts,
   categoryStyles,
   homeschoolAtHome,
@@ -67,7 +67,7 @@ export default function AdmissionsPage() {
         </Prose>
 
         <div className="mt-8 max-w-3xl">
-          <Callout title="Non-discrimination">{nonDiscrimination}</Callout>
+          <Callout title="Non-discrimination">{nonDiscriminationNational}</Callout>
         </div>
       </Section>
 

@@ -1,4 +1,4 @@
-import { tuition, admissionsSteps } from "@/lib/site";
+import { tuition, funding, admissionsSteps } from "@/lib/site";
 import { Section, SectionHeading } from "../ui/Section";
 import { ButtonLink, ArrowIcon } from "../ui/Button";
 import { ProcessSteps } from "../ui/ProcessSteps";
@@ -7,9 +7,9 @@ import { Callout } from "../ui/Callout";
 /**
  * Tuition summary and the four-step admissions process (Document 4 §4.2–4.3).
  *
- * Iowa ESA is the headline here rather than a footnote: for most Iowa families it
- * is the difference between this school being affordable and being out of reach,
- * and burying it would waste the school's main accessibility story.
+ * The $200 minimum contribution is the only price stated. The second card says plainly
+ * that no state funding is promised — see the PROMISE NOTHING rule on `funding` in
+ * lib/site.ts (owner, 2026-12-24).
  */
 export default function TuitionTeaser() {
   return (
@@ -18,7 +18,7 @@ export default function TuitionTeaser() {
         {/* Cost */}
         <div>
           <SectionHeading
-            eyebrow="Tuition &amp; Iowa ESA"
+            eyebrow="Tuition &amp; Funding"
             title="What enrollment costs"
           />
 
@@ -30,6 +30,9 @@ export default function TuitionTeaser() {
                   per student / month
                 </span>
               </p>
+              <p className="mt-1 text-sm font-bold uppercase tracking-[0.12em] text-ink-subtle">
+                Minimum family contribution
+              </p>
               <p className="mt-2 leading-relaxed text-ink-muted">
                 {tuition.monthlyContributionNote}
               </p>
@@ -37,13 +40,13 @@ export default function TuitionTeaser() {
 
             <div className="rounded-2xl border-l-4 border-gold-400 border-y border-r border-y-line border-r-line bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">
-                Iowa Education Savings Account
+                {funding.label}
               </p>
               <p className="mt-2 font-serif text-2xl font-bold text-navy-900">
-                {tuition.esaEstimateLabel}
+                {funding.amountLabel}
               </p>
               <p className="mt-2 leading-relaxed text-ink-muted">
-                {tuition.esaNote}
+                {funding.note}
               </p>
             </div>
           </div>
@@ -53,7 +56,7 @@ export default function TuitionTeaser() {
           </div>
 
           <ButtonLink href="/tuition" variant="outline" className="mt-6">
-            Full tuition &amp; ESA details
+            Full tuition &amp; funding details
             <ArrowIcon />
           </ButtonLink>
         </div>

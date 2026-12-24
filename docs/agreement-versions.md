@@ -57,7 +57,12 @@ Outside the signed text, the wizard also shows state-aware wording:
   which partner serves which area.
 - Belt testing / uniform fees at a partner are not separately addressed by the "covers the
   Taekwondo program fee" sentence (wording approved as-is by counsel, 2026-11-09).
-- Status emails still say "If you indicated Iowa ESA funding…" — conditional, so not false
-  for other states, but could be made state-aware.
+- ~~Status emails said "If you indicated Iowa ESA funding…"~~ — reworded 2026-12-23 to
+  "state school-choice funding … your state's program (in Iowa, the Department of
+  Education)" in en/es/lo. One wording for every state, so no state lookup is needed.
+- Read-only displays of the funding election (wizard review step, admin application view,
+  executed-agreement pages) show `NATIONAL_FUNDING_REQUEST_LABEL` instead of the Iowa ESA
+  label for non-Iowa families (2026-12-23) — by state before signing, by stored consent
+  version after.
 - Spanish/Lao strings for the new wizard keys are drafts (Lao unreviewed, as the file warns).
 - E2E: `verify-enroll.mjs` walks a Texas agreement — green on 2026-11-09 (see `verification.md`).

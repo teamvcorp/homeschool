@@ -224,8 +224,10 @@ export default function StepForm({
               ? {
                   value: ESA_ELECTIONS[0],
                   label: tr("funnel.funding.esa.label"),
-                  description: tr("funnel.funding.esa.description", {
-                    esaEstimate: tuition.esaEstimate.toLocaleString(),
+                  // The "not guaranteed" wording, same as every other state: no dollar
+                  // figure is promised to anyone (owner's rule, 2026-12-24).
+                  description: tr("funnel.funding.national.esa.description", {
+                    monthlyContribution: tuition.monthlyContribution,
                   }),
                 }
               : {

@@ -556,6 +556,14 @@ export const nonDiscrimination =
    TUITION — Document 4 §4.3
    ========================================================================== */
 
+/**
+ * The PUBLIC, NATIONAL form of the sentence above (decided 2026-12-23: the marketing
+ * site must not read as Iowa-only). `nonDiscrimination` itself is Document 4 §4.2 as
+ * FILED — the packet and /handbook keep it word for word. Marketing pages use this one.
+ */
+export const nonDiscriminationNational =
+  "The VA School does not discriminate in admissions or services on the basis of race, color, national origin, sex, disability, or religion. Students using state school-choice funding, such as an Education Savings Account (ESA), are accepted through the same process as all other students.";
+
 export const tuition = {
   monthlyContribution: 200,
   monthlyContributionLabel: "$200 per student per month",
@@ -570,13 +578,44 @@ export const tuition = {
 } as const;
 
 /* ==========================================================================
+   FUNDING — the NATIONAL wording for marketing pages (added 2026-12-23)
+   ==========================================================================
+   The school enrolls families in every state, so public pages must not present Iowa's
+   ESA as THE way tuition is funded.
+
+   ⚠️  THE RULE (owner, 2026-12-24): PROMISE NOTHING, ANYWHERE. The only money statement
+   the marketing site makes about full enrollment is the MINIMUM family contribution of
+   $200 per student per month; the only other price is Homeschool+ ($19.95). No dollar
+   figure for any state program (not even Iowa's ~$8,000), no "funding accepted", no
+   "may lower what you pay", no "most families pay less". A family may ASK about a state
+   program; the site never suggests one will pay.
+
+   ⚠️  A SIBLING OF `tuition`, NOT PART OF IT, for the reasons in the Homeschool+ banner
+   below: `tuition` is read flat by the filed packet and by the signed agreement.
+   `tuition.esaNote` stays Iowa-worded because the packet and /handbook print it.
+   ========================================================================== */
+
+export const funding = {
+  /** Heading / row label wherever the site used to say "Iowa ESA". */
+  label: "State school-choice funding",
+  /** Display value where a dollar figure used to stand alone. */
+  amountLabel: "Not promised",
+  /** The whole position, in one paragraph. */
+  note: "We do not promise that any state school-choice, ESA, or scholarship program will pay toward enrollment here. Plan on the monthly family contribution. If you want to look into a program in your state, tell us and we will tell you plainly what we know.",
+  /** One line for footers and meta descriptions. */
+  short: "No state funding is promised.",
+  /** "Minimum $200 per student per month" — the one enrollment price the site states. */
+  minimumLabel: `Minimum $${tuition.monthlyContribution} per student per month`,
+} as const;
+
+/* ==========================================================================
    HOMESCHOOL+ — a SECOND product, and NOT part of the accredited school
    ==========================================================================
    NO SOURCE DOCUMENT, AND THAT IS DELIBERATE. Every other block in this file cites
    a section of VA_School_Complete_Document_Package.pdf. This one cannot, because it
    is not in the packet and must never appear in it: it is a support SERVICE the
-   corporation sells to families who remain independent homeschoolers under Iowa's
-   Competent Private Instruction law. They are not enrolled students, the school does
+   corporation sells to families who remain independent homeschoolers under their own
+   state's homeschool law (in Iowa, Competent Private Instruction). They are not enrolled students, the school does
    not report for them, and nothing here is an accreditation claim.
 
    THE NAME (decided by the owner 2026-12-05): "Homeschool+ by The VA School", short
@@ -648,24 +687,27 @@ export const homeschoolAtHome = {
   monthlyFeeNote: "Billed monthly by card. No contract — cancel any time from the app.",
 
   /**
-   * ⚠️  SAY THIS EVERY TIME THE PRICE APPEARS. Iowa ESA money follows an ENROLLED
-   * student at an accredited nonpublic school. A Homeschool+ family is not
+   * ⚠️  SAY THIS EVERY TIME THE PRICE APPEARS. ESA / school-choice money follows an
+   * ENROLLED student at an accredited nonpublic school (Iowa's does; so do the others).
+   * scripts/e2e/verify-homeschool.mjs matches "ESA funding does not apply to this tier". A Homeschool+ family is not
    * enrolled, so ESA does not apply — and implying otherwise on a site that also
    * publishes the accreditation packet a DE reviewer reads would be a real problem.
    */
   esaNote:
-    "Iowa ESA funding does not apply to this tier — ESA follows an enrolled student. If ESA matters to your family, full enrollment is the path.",
+    "State school-choice or ESA funding does not apply to this tier.",
 
   /**
    * THE LEGAL POSITION, in plain words. This is the sentence that keeps the tier
-   * honest: the family remains the responsible party under Iowa CPI.
+   * honest: the family remains the responsible party under their state's homeschool law.
+   * Worded for ANY state — this tier is sold nationwide, so naming Iowa's law here told
+   * a Texas family the wrong statute applied to them.
    *
    * Render it as body text (<p>/Callout), never only inside a <label>: the Language Lens
    * cannot translate text inside a <label> (see app/components/LanguageLens.tsx), and a
    * Spanish- or Lao-reading family must be able to read it.
    */
   independenceStatement:
-    "You remain an independent homeschooling family under Iowa's Competent Private Instruction law. You are responsible for your own reporting to your district or to the state. The VA School is not your student's school of record and does not report on your behalf.",
+    "You remain an independent homeschooling family under your own state's homeschool law. You are responsible for your own reporting to your district or to the state. The VA School is not your student's school of record and does not report on your behalf.",
 
   includes: [
     {
@@ -723,19 +765,19 @@ export const homeschoolAtHome = {
         "The VA School diploma is earned by enrolled students. This tier issues no diploma and no official transcript.",
     },
     {
-      title: "No Iowa ESA funding",
+      title: "No state school-choice funding",
       detail:
-        "ESA follows an enrolled student at an accredited school. It does not follow this tier.",
+        "This tier is a service you pay for directly. No ESA or scholarship program pays for it.",
     },
     {
       title: "No cohort, no school day",
       detail:
-        "The cohort group, the full instructional day in Storm Lake, and Taekwondo are part of enrollment. Campus life is for enrolled students.",
+        "The cohort group, the full instructional day, and Taekwondo are part of enrollment. Campus life is for enrolled students.",
     },
     {
       title: "Reporting stays with you",
       detail:
-        "CPI paperwork, assessments, and district communication remain your responsibility.",
+        "Your state's homeschool paperwork, assessments, and district communication remain your responsibility.",
     },
     {
       title: "No daily instruction",
@@ -751,15 +793,15 @@ export const homeschoolAtHome = {
    */
   stepUp: {
     headline: "When you are ready, enroll — and everything carries over",
-    body: "Most families who start here are testing whether our way of teaching fits their child. When the answer is yes, the next step is enrollment at the school in Storm Lake: the full day, the cohort, the diploma, and Iowa ESA funding that usually makes it cost less out of pocket than families expect.",
+    body: "Most families who start here are testing whether our way of teaching fits their child. When the answer is yes, the next step is full enrollment at The VA School: the full day, the cohort, and the diploma.",
     signals: [
       "Your child is thriving in the curriculum and you want the cohort around them.",
       "You want a diploma, a transcript, and a graduation standard behind the work.",
-      "You want Iowa ESA funding, which requires enrollment at an accredited school.",
+      "You want the school to be the school of record and to handle the state reporting.",
       "The teaching day has become more than you want to carry alone.",
     ],
     /** ⚠️  READS `tuition`. Never writes it, never reshapes it. */
-    costComparison: `Full enrollment is ${tuition.monthlyContributionLabel}, and with Iowa ESA funding of ${tuition.esaEstimateLabel} most Iowa families pay less out of pocket than they expect.`,
+    costComparison: `Full enrollment is a minimum family contribution of ${tuition.monthlyContributionLabel}.`,
     ctaLabel: "See how enrollment works",
   },
 
@@ -779,9 +821,9 @@ export const homeschoolAtHome = {
   comparisonRows: [
     {
       label: "Monthly cost",
-      values: ["$19.95 first child, $10 each additional", `$${tuition.monthlyContribution} per student`],
+      values: ["$19.95 first child, $10 each additional", `$${tuition.monthlyContribution} per student minimum`],
     },
-    { label: "Iowa ESA funding", values: ["Not eligible", tuition.esaEstimateLabel] },
+    { label: "State school-choice funding", values: ["Does not apply", "Not promised"] },
     { label: "Who teaches", values: ["You do", "Our instructors do"] },
     { label: "Curriculum & standards", values: ["Included", "Included"] },
     {
@@ -794,12 +836,12 @@ export const homeschoolAtHome = {
       label: "Taekwondo",
       values: ["Not included", "Required, and part of every day"],
     },
-    { label: "Cohort & school day", values: ["Not included", "Included — Storm Lake"] },
+    { label: "Cohort & school day", values: ["Not included", "Included"] },
     { label: "Diploma & transcript", values: ["No", "Yes — earned by mastery"] },
     {
       label: "Legal status",
       values: [
-        "You remain an independent homeschooler under Iowa CPI",
+        "You remain an independent homeschooler under your state's law",
         "Enrolled student; the school is the school of record",
       ],
     },
@@ -1097,7 +1139,9 @@ export const navigation: readonly NavItem[] = [
     href: "/admissions",
     children: [
       { label: "How to Enroll", href: "/admissions", description: "Our four-step process" },
-      { label: "Tuition & Iowa ESA", href: "/tuition", description: "$200/month and ESA funding" },
+      // State-neutral on purpose: the school is positioned nationally, so nav labels must
+      // not name Iowa. The Iowa ESA detail lives on the /tuition page itself.
+      { label: "Tuition & Funding", href: "/tuition", description: "Minimum $200/month per student" },
       {
         label: "Homeschool+",
         href: "/homeschool",
@@ -1116,7 +1160,7 @@ export const footerNav: readonly NavItem[] = [
   { label: "Student Handbook", href: "/handbook" },
   { label: "Higher Institute", href: "/higher-institute" },
   { label: "Staff & Instructors", href: "/staff" },
-  { label: "Tuition & Iowa ESA", href: "/tuition" },
+  { label: "Tuition & Funding", href: "/tuition" },
   { label: "Homeschool+", href: "/homeschool" },
   { label: "Accreditation", href: "/accreditation" },
 ] as const;

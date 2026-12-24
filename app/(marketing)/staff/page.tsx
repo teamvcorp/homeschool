@@ -22,7 +22,7 @@ export default function StaffPage() {
       <PageHeader
         eyebrow="Staff &amp; instructors"
         title="Who teaches here"
-        lead="Iowa does not require teacher certification for nonpublic school instructors. We hold our staff to a higher bar than the state asks for, because the instructional model does not work without it."
+        lead="Iowa, where our first campus is, does not require teacher certification for nonpublic school instructors. We hold our staff to a higher bar than the state asks for, because the instructional model does not work without it."
       />
 
       {/* Head of School */}

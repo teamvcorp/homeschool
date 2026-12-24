@@ -6,6 +6,8 @@ import { findStudent, findApplication } from "@/lib/queries/records";
 import { logAudit } from "@/lib/audit";
 import { school, addressLine, tuition } from "@/lib/site";
 import { getAgreement } from "@/lib/enrollment/agreement";
+import { IOWA_CONSENT_VERSION } from "@/lib/enrollment/agreement-text";
+import { NATIONAL_FUNDING_REQUEST_LABEL } from "@/lib/validation/enrollment";
 import { ACKNOWLEDGMENT_KEYS } from "@/lib/db/enums";
 import { Crest } from "@/app/components/ui/Crest";
 import PrintButton from "@/app/components/PrintButton";
@@ -119,6 +121,16 @@ export default async function ExecutedAgreementPage({
    * unknown version shows a plain placeholder rather than substituting other wording.
    */
   const signedAgreement = getAgreement(sig.consentVersion);
+  /**
+   * The funding section is labelled by the version the family SIGNED, like the wording
+   * above: a family outside Iowa asked to use a state program "if one is available" and
+   * never saw the words "Iowa ESA", so this record must not put them in their mouth.
+   */
+  const signedIowaVersion = sig.consentVersion === IOWA_CONSENT_VERSION;
+  const electionLabel =
+    !signedIowaVersion && application.esaElection === "intendsToApply"
+      ? NATIONAL_FUNDING_REQUEST_LABEL
+      : (ESA_LABELS[application.esaElection] ?? application.esaElection);
   const ackRows = ACKNOWLEDGMENT_KEYS.map((key) => ({
     key,
     text:
@@ -209,12 +221,12 @@ export default async function ExecutedAgreementPage({
         </dl>
 
         <h2 className="mt-8 font-serif text-lg font-bold text-navy-900">
-          Iowa ESA / school choice
+          {signedIowaVersion ? "Iowa ESA / school choice" : "School choice funding"}
         </h2>
         <dl className="mt-2">
           <Row
             label="Election"
-            value={ESA_LABELS[application.esaElection] ?? application.esaElection}
+            value={electionLabel}
           />
         </dl>
 
